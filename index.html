@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AUNTY B MAGIC TOUCH — Enugu's Premier Luxury Makeup Atelier</title>
+<meta name="description" content="Aunty B Magic Touch — Enugu's most exclusive luxury makeup atelier. Bridal, traditional & editorial artistry by appointment only.">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap');
+:root {
+--chocolate: #382016;
+--mocha: #70452F;
+--gold: #C5A477;
+--ivory: #F4EDE3;
+}
+body {
+font-family: 'Inter', system_ui, sans-serif;
+}
+.heading-serif {
+font-family: 'Playfair Display', Georgia, serif;
+font-weight: 500;
+letter-spacing: -0.025em;
+}
+.luxury-gradient {
+background: linear-gradient(145deg, #382016 0%, #70452F 100%);
+}
+.section-header {
+position: relative;
+}
+.section-header::after {
+content: '';
+position: absolute;
+bottom: -12px;
+left: 0;
+width: 48px;
+height: 1px;
+background: linear-gradient(to right, #C5A477, transparent);
+}
+.nav-link {
+position: relative;
+transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.nav-link:after {
+content: '';
+position: absolute;
+width: 0;
+height: 1px;
+bottom: -2px;
+left: 0;
+background-color: #C5A477;
+transition: width 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.nav-link:hover:after {
+width: 100%;
+}
+.gallery-item {
+transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+overflow: hidden;
+}
+.gallery-item:hover {
+transform: translateY(-8px);
+box-shadow: 0 25px 50px -12px rgb(56 32 22 / 0.25);
+}
+.gallery-item img {
+transition: transform 1.2s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.gallery-item:hover img {
+transform: scale(1.08);
+}
+.service-card {
+transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.service-card:hover {
+transform: translateY(-12px);
+box-shadow: 0 20px 25px -5px rgb(56 32 22 / 0.1), 0 8px 10px -6px rgb(56 32 22 / 0.1);
+}
+.floating-whatsapp {
+position: fixed;
+left: 24px;
+bottom: 100px;
+z-index: 999;
+transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.15), 0 4px 6px -4px rgb(0 0 0 / 0.15);
+}
+.floating-whatsapp:hover {
+transform: translateY(-4px) scale(1.05);
+box-shadow: 0 20px 25px -12px rgb(37 211 102 / 0.3);
+}
+.premium-btn {
+position: relative;
+overflow: hidden;
+transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.premium-btn:after {
+content: '';
+position: absolute;
+top: 50%;
+left: 50%;
+width: 5px;
+height: 5px;
+background: rgba(255,255,255,0.4);
+opacity: 0;
+border-radius: 100%;
+transform: scale(1, 1) translate(-50%, -50%);
+transform-origin: 50% 50%;
+transition: transform 0.5s, opacity 1s;
+}
+.premium-btn:hover:after {
+transform: scale(50, 50) translate(-50%, -50%);
+opacity: 0;
+}
+.luxury-shadow {
+box-shadow: 0 25px 50px -12px rgb(56 32 22 / 0.25);
+}
+.nav-active {
+color: #C5A477 !important;
+font-weight: 500;
+}
+.calendar-day {
+transition: all 0.2s ease;
+}
+.calendar-day:hover {
+background-color: #C5A477;
+color: white;
+border-color: #C5A477;
+}
+.time-slot {
+transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.time-slot:hover {
+background-color: #382016;
+color: #F4EDE3;
+border-color: #382016;
+}
+.time-slot.selected {
+background-color: #382016;
+color: #F4EDE3;
+border-color: #382016;
+}
+.modal {
+animation: fadeInScale 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.portfolio-filter {
+transition: all 0.3s ease;
+}
+.portfolio-filter.active {
+background-color: #382016;
+color: #F4EDE3;
+border-color: #382016;
+}
+.stat-number {
+font-variant-numeric: tabular-nums;
+}
+@keyframes fadeInScale {
+from { opacity: 0; transform: scale(0.95); }
+to { opacity: 1; transform: scale(1); }
+}
+@keyframes shimmer {
+0% { background-position: -200% center; }
+100% { background-position: 200% center; }
+}
+.price-tag-shimmer {
+background: linear-gradient(90deg, #C5A477 0%, #E8D5B5 50%, #C5A477 100%);
+background-size: 200% auto;
+animation: shimmer 3s linear infinite;
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-clip: text;
+}
+.model-image-wrapper {
+position: relative;
+overflow: hidden;
+}
+.model-image-wrapper::after {
+content: '';
+position: absolute;
+inset: 0;
+background: linear-gradient(to top, rgba(56,32,22,0.6) 0%, transparent 50%);
+}
+.service-badge {
+position: absolute;
+top: 12px;
+left: 12px;
+z-index: 2;
+}
+.example-label {
+position: relative;
+z-index: 2;
+}
+.scroll-reveal {
+opacity: 0;
+transform: translateY(30px);
+transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.scroll-reveal.revealed {
+opacity: 1;
+transform: translateY(0);
+}
+</style>
+</head>
+<body class="bg-[#F4EDE3] text-[#382016] overflow-x-hidden">
+
+<!-- Floating WhatsApp Button -->
+<a href="https://wa.me/2347071105066?text=Hello%20Aunty%20B%2C%20I%20would%20like%20to%20book%20an%20appointment" target="_blank" class="floating-whatsapp flex items-center justify-center w-14 h-14 bg-[#25D366] hover:bg-[#128C7E] text-white rounded-full shadow-xl">
+<i class="fab fa-whatsapp text-3xl"></i>
+</a>
+
+<!-- Navigation -->
+<nav class="bg-[#F4EDE3]/95 backdrop-blur-lg border-b border-[#382016]/10 sticky top-0 z-50">
+<div class="max-w-screen-2xl mx-auto">
+<div class="px-8 md:px-12 flex items-center justify-between h-20">
+<div class="flex items-center gap-x-3">
+<div class="w-9 h-9 border border-[#C5A477] flex items-center justify-center rounded-full">
+<span class="font-serif text-xl tracking-[-1.5px] font-medium text-[#382016]">AB</span>
+</div>
+<div>
+<div class="font-serif text-2xl tracking-[-1px] font-semibold">Aunty B</div>
+<div class="text-[10px] text-[#70452F] -mt-1 tracking-[1.5px]">MAGIC TOUCH</div>
+</div>
+</div>
+
+<!-- Desktop Nav -->
+<div class="hidden md:flex items-center gap-x-9 text-sm font-medium">
+<a href="#work" class="nav-link text-[#382016] hover:text-[#70452F] px-1">Work</a>
+<a href="#services" class="nav-link text-[#382016] hover:text-[#70452F] px-1">Services</a>
+<a href="#about" class="nav-link text-[#382016] hover:text-[#70452F] px-1">The Atelier</a>
+<a href="#contact" class="nav-link text-[#382016] hover:text-[#70452F] px-1">Contact</a>
+</div>
+
+<div class="flex items-center gap-x-3">
+<a href="#book" class="hidden md:block px-6 py-3 text-xs font-semibold tracking-widest border border-[#382016] hover:bg-[#382016] hover:text-[#F4EDE3] transition-all duration-300 rounded-full">BOOK APPOINTMENT</a>
+<!-- Mobile Menu -->
+<button id="mobile-menu-btn" class="md:hidden w-10 h-10 flex items-center justify-center border border-[#382016]/20 rounded-full">
+<i class="fas fa-bars"></i>
+</button>
+</div>
+</div>
+</div>
+</nav>
+
+<!-- Hero Section -->
+<section class="max-w-screen-2xl mx-auto px-6 md:px-12 pt-12 pb-16">
+<div class="grid md:grid-cols-12 gap-8 items-center">
+<div class="md:col-span-7">
+<div class="max-w-xl">
+<div class="inline-flex items-center gap-x-2 px-4 py-1.5 rounded-full border border-[#C5A477]/30 mb-6">
+<div class="w-2 h-2 bg-[#C5A477] rounded-full animate-pulse"></div>
+<span class="text-xs tracking-[2px] font-medium text-[#70452F]">ENUGU • EST. 2017</span>
+</div>
+<h1 class="heading-serif text-7xl md:text-7xl leading-[0.95] tracking-tighter font-medium">Beauty,<br><span class="text-[#70452F]">elevated.</span></h1>
+<p class="mt-6 max-w-md text-lg text-[#70452F]/90">An exclusive makeup atelier crafting timeless looks for the most discerning women in Nigeria.</p>
+<div class="flex items-center gap-x-4 mt-9">
+<a href="#book" class="premium-btn px-8 py-4 bg-[#382016] hover:bg-[#70452F] transition-colors text-[#F4EDE3] text-sm font-semibold tracking-widest rounded-full inline-flex items-center gap-x-3">
+<span>RESERVE YOUR DATE</span>
+</a>
+<a href="#work" class="px-7 py-4 text-sm font-medium border border-[#382016]/30 hover:bg-white transition-colors rounded-full flex items-center gap-x-2">
+<span>View Portfolio</span>
+</a>
+</div>
+<div class="mt-12 flex items-center gap-x-8 text-xs">
+<div>
+<div class="font-semibold text-[#382016]">120+</div>
+<div class="text-[#70452F]">Brides this season</div>
+</div>
+<div>
+<div class="font-semibold text-[#382016]">4.98</div>
+<div class="text-[#70452F]">Average rating</div>
+</div>
+</div>
+</div>
+</div>
+<div class="md:col-span-5 relative">
+<div class="aspect-[4/3.1] rounded-3xl overflow-hidden shadow-2xl border border-[#382016]/10">
+<img src="https://images.pexels.com/photos/31263214/pexels-photo-31263214.jpeg?auto=compress&cs=tinysrgb&w=1400" class="w-full h-full object-cover" alt="Aunty B Magic Touch signature bridal look">
+</div>
+<div class="absolute -bottom-4 -left-4 bg-white px-5 py-3 rounded-2xl shadow-xl border border-[#382016]/10 hidden md:block">
+<div class="flex items-center gap-x-3">
+<div>
+<div class="text-xs text-[#70452F]">Featured in</div>
+<div class="font-semibold text-sm tracking-tight">Vogue Nigeria • 2024</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Portfolio Section -->
+<section id="work" class="max-w-screen-2xl mx-auto px-6 md:px-12 pt-8 pb-20">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-10">
+<div>
+<span class="text-xs tracking-[3px] font-semibold text-[#C5A477]">CURATED WORK</span>
+<h2 class="heading-serif text-6xl tracking-tighter">Signature Looks</h2>
+</div>
+<div class="flex flex-wrap gap-2 mt-6 md:mt-0" id="filter-buttons">
+<button onclick="filterPortfolio('all')" class="portfolio-filter active px-5 py-2 text-xs font-medium border border-[#382016] bg-[#382016] text-white rounded-full">All Work</button>
+<button onclick="filterPortfolio('Bridal Glam')" class="portfolio-filter px-5 py-2 text-xs font-medium border border-[#382016]/30 hover:border-[#382016] rounded-full">Bridal</button>
+<button onclick="filterPortfolio('Traditional Bridal')" class="portfolio-filter px-5 py-2 text-xs font-medium border border-[#382016]/30 hover:border-[#382016] rounded-full">Traditional</button>
+<button onclick="filterPortfolio('Beauty & Glam')" class="portfolio-filter px-5 py-2 text-xs font-medium border border-[#382016]/30 hover:border-[#382016] rounded-full">Editorial</button>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="portfolio-grid">
+<!-- Populated by JS -->
+</div>
+</section>
+
+<!-- Services with Human Examples -->
+<section id="services" class="bg-[#382016] text-[#F4EDE3] py-16">
+<div class="max-w-screen-2xl mx-auto px-6 md:px-12">
+<div class="max-w-md mb-12">
+<span class="text-[#C5A477] text-xs tracking-[3px]">SERVICES</span>
+<h2 class="heading-serif text-5xl tracking-tighter mt-2">The Experience</h2>
+</div>
+<div class="grid md:grid-cols-3 gap-6" id="services-grid">
+<!-- Populated by JS with human examples -->
+</div>
+</div>
+</section>
+
+<!-- Booking Section -->
+<section id="book" class="max-w-screen-2xl mx-auto px-6 md:px-12 py-20">
+<div class="max-w-4xl mx-auto">
+<div class="text-center mb-12">
+<span class="text-xs tracking-[3px] text-[#C5A477]">EXCLUSIVE ACCESS</span>
+<h2 class="heading-serif text-6xl tracking-tighter mt-1">Book Your Appointment</h2>
+<p class="mt-3 text-[#70452F]">Our calendar fills quickly. Reserve your session today.</p>
+</div>
+<div class="bg-white border border-[#382016]/10 rounded-3xl p-8 md:p-10 luxury-shadow">
+<form id="booking-form" class="space-y-8">
+<div class="grid md:grid-cols-2 gap-6">
+<!-- Service Selection -->
+<div>
+<label class="block text-xs tracking-widest font-semibold mb-2 text-[#70452F]">SELECT SERVICE</label>
+<select id="service-select" class="w-full border border-[#382016]/20 focus:border-[#382016] px-4 py-3.5 text-sm rounded-2xl bg-white" required>
+<!-- Populated by JS -->
+</select>
+</div>
+<div>
+<label class="block text-xs tracking-widest font-semibold mb-2 text-[#70452F]">YOUR NAME</label>
+<input type="text" id="client-name" class="w-full border border-[#382016]/20 focus:border-[#382016] px-4 py-3.5 text-sm rounded-2xl" placeholder="Full name" required>
+</div>
+</div>
+<div class="grid md:grid-cols-2 gap-6">
+<div>
+<label class="block text-xs tracking-widest font-semibold mb-2 text-[#70452F]">PHONE NUMBER</label>
+<input type="tel" id="client-phone" class="w-full border border-[#382016]/20 focus:border-[#382016] px-4 py-3.5 text-sm rounded-2xl" placeholder="0803 000 0000" required>
+</div>
+<div>
+<label class="block text-xs tracking-widest font-semibold mb-2 text-[#70452F]">EMAIL <span class="font-normal text-[#70452F]/60">(optional)</span></label>
+<input type="email" id="client-email" class="w-full border border-[#382016]/20 focus:border-[#382016] px-4 py-3.5 text-sm rounded-2xl" placeholder="you@email.com">
+</div>
+</div>
+
+<!-- Calendar -->
+<div>
+<label class="block text-xs tracking-widest font-semibold mb-3 text-[#70452F]">PREFERRED DATE</label>
+<div class="border border-[#382016]/10 rounded-2xl p-4">
+<div class="flex justify-between items-center mb-4 px-1">
+<div id="calendar-month" class="font-medium text-lg"></div>
+<div class="flex gap-x-1">
+<button type="button" id="prev-month" class="w-9 h-9 flex items-center justify-center border border-[#382016]/20 hover:bg-[#F4EDE3] rounded-full"><i class="fas fa-chevron-left text-xs"></i></button>
+<button type="button" id="next-month" class="w-9 h-9 flex items-center justify-center border border-[#382016]/20 hover:bg-[#F4EDE3] rounded-full"><i class="fas fa-chevron-right text-xs"></i></button>
+</div>
+</div>
+<div id="calendar-days" class="grid grid-cols-7 gap-1 text-center text-sm">
+<!-- Calendar populated by JS -->
+</div>
+</div>
+</div>
+
+<div>
+<label class="block text-xs tracking-widest font-semibold mb-3 text-[#70452F]">PREFERRED TIME</label>
+<div id="time-slots" class="grid grid-cols-3 md:grid-cols-6 gap-2">
+<!-- Populated by JS -->
+</div>
+</div>
+
+<div>
+<label class="block text-xs tracking-widest font-semibold mb-2 text-[#70452F]">NOTES</label>
+<textarea id="client-notes" rows="2" class="w-full border border-[#382016]/20 focus:border-[#382016] px-4 py-3.5 text-sm rounded-2xl" placeholder="Event details, special requests..."></textarea>
+</div>
+
+<button type="submit" class="w-full py-4 bg-[#382016] hover:bg-[#70452F] transition-colors text-white text-sm tracking-[2px] font-semibold rounded-2xl">SUBMIT BOOKING REQUEST</button>
+</form>
+
+<div id="confirmation-screen" class="hidden text-center py-6">
+<div class="mx-auto w-14 h-14 flex items-center justify-center bg-[#F4EDE3] rounded-full mb-4">
+<i class="fas fa-check text-[#382016] text-3xl"></i>
+</div>
+<h4 class="font-semibold text-xl">Request Received</h4>
+<p class="text-[#70452F] mt-1 text-sm">Thank you. We will contact you within 4 hours to confirm.</p>
+<button onclick="resetBookingForm()" class="mt-6 text-xs px-6 py-3 border border-[#382016]/30 rounded-full text-sm font-medium">Book Another Appointment</button>
+</div>
+</div>
+</div>
+</section>
+
+<!-- About -->
+<section id="about" class="max-w-screen-2xl mx-auto px-6 md:px-12 py-16 border-t border-[#382016]/10">
+<div class="grid md:grid-cols-12 gap-x-12 items-center">
+<div class="md:col-span-5">
+<div class="aspect-square bg-[#382016] rounded-3xl overflow-hidden">
+<img src="https://images.pexels.com/photos/37967649/pexels-photo-37967649.jpeg?auto=compress&cs=tinysrgb&w=1200" class="w-full h-full object-cover" alt="Aunty B - Founder">
+</div>
+</div>
+<div class="md:col-span-7 pt-8 md:pt-0">
+<span class="text-xs tracking-[3px] text-[#C5A477]">THE ATELIER</span>
+<h2 class="heading-serif text-6xl tracking-tighter mt-2">Meet Aunty B.</h2>
+<div class="mt-8 max-w-lg space-y-6 text-[#70452F]">
+<p>With over a decade of experience, Aunty B has become the most sought-after makeup artist in Southeast Nigeria. Her approach blends technical mastery with an intuitive understanding of light, skin, and emotion.</p>
+<p>Every client receives a deeply personal experience — from the initial consultation to the final touch.</p>
+</div>
+<div class="mt-8 flex items-center gap-x-4 text-sm">
+<div class="px-4 py-1.5 border border-[#382016]/20 rounded-full text-xs">Bridal Artist of the Year 2023</div>
+<div class="px-4 py-1.5 border border-[#382016]/20 rounded-full text-xs">Vogue Beauty Council</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="bg-[#382016] text-[#F4EDE3]">
+<div class="max-w-screen-2xl mx-auto px-6 md:px-12 py-16">
+<div class="grid md:grid-cols-2 gap-x-16">
+<div>
+<span class="text-[#C5A477] text-xs tracking-[3px]">CONTACT</span>
+<h2 class="heading-serif text-6xl tracking-tighter mt-2">Let's create<br>something beautiful.</h2>
+</div>
+<div class="mt-8 md:mt-6 space-y-8">
+<div>
+<div class="text-xs tracking-widest text-[#C5A477]">WHATSAPP</div>
+<a href="https://wa.me/2347071105066" class="text-3xl font-light hover:text-[#C5A477] transition-colors">0707 110 5066</a>
+</div>
+<div>
+<div class="text-xs tracking-widest text-[#C5A477]">INSTAGRAM</div>
+<a href="https://www.instagram.com/auntyb_magictouch/" target="_blank" class="text-3xl font-light hover:text-[#C5A477] transition-colors">@auntyb_magictouch</a>
+</div>
+<div>
+<div class="text-xs tracking-widest text-[#C5A477]">STUDIO LOCATION</div>
+<div class="text-xl font-light">Enugu, Nigeria</div>
+<div class="text-sm text-[#C5A477]/80 mt-1">By private appointment only</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<footer class="max-w-screen-2xl mx-auto px-6 md:px-12 py-8 border-t border-[#382016]/10 text-xs text-[#70452F]">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-y-3">
+<div>© <span id="year"></span> Aunty B Magic Touch. All rights reserved.</div>
+<div>Enugu, Nigeria • Private Atelier</div>
+</div>
+</footer>
+
+<!-- Lightbox Modal -->
+<div id="lightbox" onclick="closeLightbox()" class="hidden fixed inset-0 bg-black/90 z-[999] flex items-center justify-center p-6">
+<div onclick="event.stopImmediatePropagation()" class="max-w-4xl w-full relative">
+<button onclick="closeLightbox()" class="absolute -top-4 -right-4 bg-white text-black w-9 h-9 rounded-full flex items-center justify-center shadow-xl"><i class="fas fa-times"></i></button>
+<img id="lightbox-image" class="w-full max-h-[85vh] object-contain rounded-2xl" alt="">
+<div class="mt-4 text-center text-[#F4EDE3]">
+<div id="lightbox-category" class="text-xs tracking-widest text-[#C5A477]"></div>
+<div id="lightbox-title" class="font-serif text-2xl"></div>
+</div>
+</div>
+</div>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+// Portfolio Data
+const portfolioItems = [
+{ id: 1, category: "Bridal Glam", title: "Classic Ivory Bridal", thumb: "https://images.pexels.com/photos/31263214/pexels-photo-31263214.jpeg?auto=compress&cs=tinysrgb&w=900", full: "https://images.pexels.com/photos/31263214/pexels-photo-31263214.jpeg?auto=compress&cs=tinysrgb&w=1600" },
+{ id: 2, category: "Bridal Glam", title: "Lace & Rose", thumb: "https://images.pexels.com/photos/36641335/pexels-photo-36641335.jpeg?auto=compress&cs=tinysrgb&w=900", full: "https://images.pexels.com/photos/36641335/pexels-photo-36641335.jpeg?auto=compress&cs=tinysrgb&w=1600" },
+{ id: 3, category: "Traditional Bridal", title: "Emerald Gele Glam", thumb: "https://images.pexels.com/photos/38140952/pexels-photo-38140952.jpeg?auto=compress&cs=tinysrgb&w=900", full: "https://images.pexels.com/photos/38140952/pexels-photo-38140952.jpeg?auto=compress&cs=tinysrgb&w=1600" },
+{ id: 4, category: "Traditional Bridal", title: "Crimson Heritage", thumb: "https://images.pexels.com/photos/37972144/pexels-photo-37972144.jpeg?auto=compress&cs=tinysrgb&w=900", full: "https://images.pexels.com/photos/37972144/pexels-photo-37972144.jpeg?auto=compress&cs=tinysrgb&w=1600" },
+{ id: 5, category: "Beauty & Glam", title: "Velvet Editorial", thumb: "https://images.pexels.com/photos/18124940/pexels-photo-18124940.jpeg?auto=compress&cs=tinysrgb&w=900", full: "https://images.pexels.com/photos/18124940/pexels-photo-18124940.jpeg?auto=compress&cs=tinysrgb&w=1600" },
+{ id: 6, category: "Beauty & Glam", title: "Satin Evening", thumb: "https://images.pexels.com/photos/5930012/pexels-photo-5930012.jpeg?auto=compress&cs=tinysrgb&w=900", full: "https://images.pexels.com/photos/5930012/pexels-photo-5930012.jpeg?auto=compress&cs=tinysrgb&w=1600" },
+{ id: 7, category: "Bridal Glam", title: "Crowned Elegance", thumb: "https://images.pexels.com/photos/19977192/pexels-photo-19977192.jpeg?auto=compress&cs=tinysrgb&w=900", full: "https://images.pexels.com/photos/19977192/pexels-photo-19977192.jpeg?auto=compress&cs=tinysrgb&w=1600" },
+{ id: 8, category: "Traditional Bridal", title: "Royal Beads", thumb: "https://images.pexels.com/photos/30651373/pexels-photo-30651373.jpeg?auto=compress&cs=tinysrgb&w=900", full: "https://images.pexels.com/photos/30651373/pexels-photo-30651373.jpeg?auto=compress&cs=tinysrgb&w=1600" }
+]
+
+// Services Data with Human Examples
+const services = [
+{
+id: "bridal-makeup",
+name: "Signature Bridal",
+price: 150000,
+desc: "Luminous, camera-ready bridal artistry with custom contour and glow. Includes trial session, long-wear application, and touch-up kit.",
+example: "Chidinma O.",
+exampleEvent: "Traditional + Church Wedding",
+thumb: "https://images.pexels.com/photos/31263214/pexels-photo-31263214.jpeg?auto=compress&cs=tinysrgb&w=800",
+rating: 5
+},
+{
+id: "traditional-bridal",
+name: "Traditional Bridal",
+price: 120000,
+desc: "Regal traditional glam tailored to your attire and cultural elements. Perfect for Igbo, Yoruba, Hausa, and all Nigerian traditional ceremonies.",
+example: "Adaeze N.",
+exampleEvent: "Igbo Traditional Wedding",
+thumb: "https://images.pexels.com/photos/38140952/pexels-photo-38140952.jpeg?auto=compress&cs=tinysrgb&w=800",
+rating: 5
+},
+{
+id: "full-glam",
+name: "Full Glam",
+price: 45000,
+desc: "High-definition evening glam with sculpted features and flawless finish. Ideal for owambe, birthdays, and red carpet events.",
+example: "Nkiruka E.",
+exampleEvent: "30th Birthday Celebration",
+thumb: "https://images.pexels.com/photos/5930012/pexels-photo-5930012.jpeg?auto=compress&cs=tinysrgb&w=800",
+rating: 5
+},
+{
+id: "soft-glam",
+name: "Soft Glam",
+price: 28000,
+desc: "Effortless, skin-first beauty for daytime events, photoshoots, and corporate functions. Natural enhancement, nothing overdone.",
+example: "Chioma A.",
+exampleEvent: "Family Portrait Session",
+thumb: "https://images.pexels.com/photos/18124940/pexels-photo-18124940.jpeg?auto=compress&cs=tinysrgb&w=800",
+rating: 4
+}
+]
+
+// Time slots
+const timeSlots = ["09:00 AM", "11:00 AM", "01:00 PM", "03:00 PM", "05:00 PM"]
+
+let currentFilter = 'all'
+let selectedDate = null
+let selectedTime = null
+let currentMonth = new Date().getMonth()
+let currentYear = new Date().getFullYear()
+
+// Render Portfolio
+function renderPortfolio(filter = 'all') {
+const container = document.getElementById('portfolio-grid')
+container.innerHTML = ''
+const filtered = filter === 'all' ? portfolioItems : portfolioItems.filter(item => item.category === filter)
+filtered.forEach(item => {
+const div = document.createElement('div')
+div.className = `gallery-item group bg-white border border-[#382016]/10 rounded-3xl overflow-hidden cursor-pointer`
+div.innerHTML = `
+<div class="relative aspect-[4/3.2]">
+<img src="${item.thumb}" class="w-full h-full object-cover" alt="${item.title}">
+<div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/40"></div>
+<div class="absolute bottom-0 left-0 p-5">
+<div class="text-[#C5A477] text-xs tracking-widest">${item.category}</div>
+<div class="text-white font-serif text-xl">${item.title}</div>
+</div>
+</div>
+`
+div.addEventListener('click', () => openLightbox(item))
+container.appendChild(div)
+})
+}
+
+function filterPortfolio(category) {
+currentFilter = category
+document.querySelectorAll('#filter-buttons button').forEach(btn => {
+btn.classList.remove('active', 'bg-[#382016]', 'text-white')
+btn.classList.add('border-[#382016]/30')
+if ((category === 'all' && btn.textContent.includes('All')) || (category !== 'all' && btn.textContent === category.split(' ')[0])) {
+btn.classList.add('active', 'bg-[#382016]', 'text-white')
+btn.classList.remove('border-[#382016]/30')
+}
+})
+renderPortfolio(category)
+}
+
+// Lightbox
+function openLightbox(item) {
+const lightbox = document.getElementById('lightbox')
+const img = document.getElementById('lightbox-image')
+const category = document.getElementById('light-category')
+const title = document.getElementById('lightbox-title')
+img.src = item.full
+document.getElementById('lightbox-category').textContent = item.category
+document.getElementById('lightbox-title').textContent = item.title
+lightbox.classList.remove('hidden')
+lightbox.classList.add('flex')
+}
+
+function closeLightbox() {
+const lightbox = document.getElementById('lightbox')
+lightbox.classList.remove('flex')
+lightbox.classList.add('hidden')
+}
+
+// Render Services with Human Examples
+function renderServices() {
+const container = document.getElementById('services-grid')
+container.innerHTML = ''
+services.forEach(service => {
+const stars = Array(service.rating).fill('<i class="fas fa-star text-[#C5A477] text-xs"></i>').join('')
+const card = document.createElement('div')
+card.className = `service-card bg-[#F4EDE3] text-[#382016] rounded-3xl overflow-hidden flex flex-col`
+card.innerHTML = `
+<!-- Human Example Image -->
+<div class="model-image-wrapper aspect-[4/3.2] relative">
+<img src="${service.thumb}" class="w-full h-full object-cover" alt="${service.name} by Aunty B on ${service.example}">
+<div class="service-badge">
+<span class="text-[10px] tracking-[2px] bg-[#C5A477] text-white px-3 py-1.5 rounded-full font-semibold">EXAMPLE</span>
+</div>
+<div class="absolute bottom-0 left-0 right-0 p-5 example-label">
+<div class="text-white/80 text-xs tracking-widest mb-1">SERVED BY</div>
+<div class="text-white font-serif text-lg">${service.example}</div>
+<div class="text-white/70 text-xs mt-0.5">${service.exampleEvent}</div>
+</div>
+</div>
+
+<!-- Service Info -->
+<div class="p-7 flex flex-col flex-1">
+<div class="flex items-start justify-between">
+<div>
+<div class="font-serif text-3xl tracking-tight">${service.name}</div>
+<div class="flex items-center gap-1 mt-2">
+${stars}
+</div>
+</div>
+<div class="text-right">
+<div class="price-tag-shimmer text-3xl font-light tracking-tighter">₦${service.price.toLocaleString()}</div>
+<div class="text-[10px] text-[#70452F]/60 tracking-widest mt-1">PER SESSION</div>
+</div>
+</div>
+
+<div class="mt-5 text-sm leading-relaxed text-[#70452F] flex-1">${service.desc}</div>
+
+<div class="mt-6 pt-4 border-t border-[#382016]/10">
+<div class="flex items-center justify-between">
+<div class="text-xs text-[#70452F]/60">
+<span class="font-semibold text-[#382016]">2-3 hrs</span> session time
+</div>
+<div class="flex items-center gap-1 text-xs text-[#70452F]/60">
+<i class="fas fa-clock text-[10px]"></i>
+<span>Same-day result</span>
+</div>
+</div>
+</div>
+
+<button onclick="selectService('${service.id}')" class="mt-5 w-full text-xs font-semibold tracking-widest border border-[#382016]/30 hover:bg-[#382016] hover:text-white transition-colors px-6 py-3.5 rounded-2xl text-center">
+BOOK THIS LOOK
+</button>
+</div>
+`
+container.appendChild(card)
+})
+}
+
+function selectService(serviceId) {
+document.getElementById('service-select').value = serviceId
+document.getElementById('book').scrollIntoView({ behavior: 'smooth', block: 'center' })
+}
+
+// Populate Service Select
+function populateServiceSelect() {
+const select = document.getElementById('service-select')
+select.innerHTML = '<option value="" disabled selected>Select a service...</option>'
+services.forEach(service => {
+const option = document.createElement('option')
+option.value = service.id
+option.textContent = `${service.name} — ₦${service.price.toLocaleString()}`
+select.appendChild(option)
+})
+}
+
+// Calendar
+function renderCalendar() {
+const container = document.getElementById('calendar-days')
+const monthLabel = document.getElementById('calendar-month')
+container.innerHTML = ''
+const date = new Date(currentYear, currentMonth)
+monthLabel.textContent = date.toLocaleString('default', { month: 'long' }) + ' ' + currentYear
+const firstDay = new Date(currentYear, currentMonth, 1).getDay()
+const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate()
+
+// Day headers
+const dayNames = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa']
+dayNames.forEach(name => {
+const label = document.createElement('div')
+label.className = 'h-9 flex items-center justify-center text-xs font-medium text-[#70452F]/50'
+label.textContent = name
+container.appendChild(label)
+})
+
+// Empty days
+for (let i = 0; i < firstDay; i++) {
+const empty = document.createElement('div')
+empty.className = 'h-9'
+container.appendChild(empty)
+}
+
+const today = new Date()
+today.setHours(0,0,0,0)
+for (let day = 1; day <= daysInMonth; day++) {
+const dayDiv = document.createElement('div')
+dayDiv.className = `calendar-day h-9 flex items-center justify-center text-sm cursor-pointer rounded-full border border-transparent`
+const cellDate = new Date(currentYear, currentMonth, day)
+if (cellDate < today) {
+dayDiv.classList.add('text-[#382016]/30', 'cursor-not-allowed')
+} else {
+dayDiv.classList.add('hover:bg-[#382016]', 'hover:text-white')
+dayDiv.onclick = () => {
+document.querySelectorAll('#calendar-days .calendar-day').forEach(el => el.classList.remove('!bg-[#382016]', '!text-white'))
+dayDiv.classList.add('!bg-[#382016]', '!text-white')
+selectedDate = new Date(currentYear, currentMonth, day)
+document.getElementById('selected-date-hidden').value = selectedDate.toISOString()
+}
+}
+dayDiv.innerHTML = `<span>${day}</span>`
+container.appendChild(dayDiv)
+}
+}
+
+// Time Slots
+function renderTimeSlots() {
+const container = document.getElementById('time-slots')
+container.innerHTML = ''
+timeSlots.forEach(slot => {
+const btn = document.createElement('button')
+btn.type = 'button'
+btn.className = `time-slot px-3 py-3 text-sm border border-[#382016]/20 rounded-2xl text-center hover:bg-[#382016] hover:text-white transition-all`
+btn.textContent = slot
+btn.onclick = () => {
+document.querySelectorAll('#time-slots .time-slot').forEach(el => el.classList.remove('selected'))
+btn.classList.add('selected')
+selectedTime = slot
+}
+container.appendChild(btn)
+})
+}
+
+// Booking Form
+function setupBookingForm() {
+const form = document.getElementById('booking-form')
+const confirmation = document.getElementById('confirmation-screen')
+
+const hiddenDate = document.createElement('input')
+hiddenDate.type = 'hidden'
+hiddenDate.id = 'selected-date-hidden'
+form.appendChild(hiddenDate)
+
+form.addEventListener('submit', function(e) {
+e.preventDefault()
+if (!selectedDate || !selectedTime) {
+alert('Please select both a date and time.')
+return
+}
+form.classList.add('hidden')
+confirmation.classList.remove('hidden')
+})
+
+document.getElementById('prev-month').addEventListener('click', () => {
+currentMonth--
+if (currentMonth < 0) {
+currentMonth = 11
+currentYear--
+}
+renderCalendar()
+})
+document.getElementById('next-month').addEventListener('click', () => {
+currentMonth++
+if (currentMonth > 11) {
+currentMonth = 0
+currentYear++
+}
+renderCalendar()
+})
+
+renderCalendar()
+renderTimeSlots()
+}
+
+function resetBookingForm() {
+const form = document.getElementById('booking-form')
+const confirmation = document.getElementById('confirmation-screen')
+form.reset()
+form.classList.remove('hidden')
+confirmation.classList.add('hidden')
+selectedDate = null
+selectedTime = null
+document.querySelectorAll('#time-slots .time-slot').forEach(el => el.classList.remove('selected'))
+document.querySelectorAll('#calendar-days .calendar-day').forEach(el => el.classList.remove('!bg-[#382016]', '!text-white'))
+}
+
+// Mobile Menu
+function setupMobileMenu() {
+const btn = document.getElementById('mobile-menu-btn')
+btn.addEventListener('click', () => {
+const menu = document.createElement('div')
+menu.className = `fixed inset-0 bg-black/90 z-[999] flex flex-col p-8 text-white`
+menu.innerHTML = `
+<div class="flex justify-end">
+<button class="text-3xl">&times;</button>
+</div>
+<div class="mt-auto space-y-6 text-4xl font-light tracking-tighter">
+<div><a href="#work">Work</a></div>
+<div><a href="#services">Services</a></div>
+<div><a href="#about">The Atelier</a></div>
+<div><a href="#contact">Contact</a></div>
+<div class="pt-6">
+<a href="#book" class="text-sm block px-8 py-4 bg-white text-[#382016] text-center rounded-full">Book Appointment</a>
+</div>
+</div>
+`
+document.body.appendChild(menu)
+menu.querySelector('button').addEventListener('click', () => {
+menu.remove()
+})
+menu.querySelectorAll('a').forEach(link => {
+link.addEventListener('click', () => menu.remove())
+})
+})
+}
+
+// Initialize
+function initializeWebsite() {
+renderPortfolio()
+renderServices()
+populateServiceSelect()
+setupBookingForm()
+setupMobileMenu()
+document.getElementById('year').textContent = new Date().getFullYear()
+
+setTimeout(() => {
+const firstFilter = document.querySelector('#filter-buttons button')
+if (firstFilter) firstFilter.classList.add('border-[#382016]')
+}, 800)
+
+document.addEventListener('keydown', function(e) {
+if (e.key === "Escape") {
+const lightbox = document.getElementById('lightbox')
+if (!lightbox.classList.contains('hidden')) {
+lightbox.classList.remove('flex')
+lightbox.classList.add('hidden')
+}
+}
+})
+}
+
+window.onload = initializeWebsite
+</script>
+</body>
+</html>
